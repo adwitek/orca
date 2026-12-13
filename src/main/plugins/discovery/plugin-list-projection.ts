@@ -268,7 +268,13 @@ export async function buildPluginList(
           context: command.context,
           handler: command.handler,
           keybindings: command.keybindings,
-          ...(command.replaces ? { replaces: command.replaces } : {})
+          ...(command.replaces ? { replaces: command.replaces } : {}),
+          ...(command.handler.type === 'worker' &&
+          plugin.manifest.contributes.commands.some(
+            (entry) => entry.id === command.id && entry.mentionSource
+          )
+            ? { mentionSource: true as const }
+            : {})
         })),
         statusBarItems: plugin.manifest.contributes.statusBarItems,
         hooks: plugin.manifest.contributes.hooks.map((hook) => hook.event),

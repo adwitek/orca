@@ -10,15 +10,13 @@ const GROUP_HEADINGS = {
 }
 
 /** A group's heading in the `/` and `@` menus. */
-export function PickerGroupHeading({
-  kind
-}: {
-  kind: keyof typeof GROUP_HEADINGS
-}): React.JSX.Element {
+export function PickerGroupHeading(
+  heading: { kind: keyof typeof GROUP_HEADINGS } | { label: string }
+): React.JSX.Element {
   const t = useTranslate()
   return (
     <div className="px-2 pb-1 pt-1.5 text-2xs font-semibold uppercase tracking-[0.05em] text-muted-foreground">
-      {GROUP_HEADINGS[kind](t)}
+      {'label' in heading ? heading.label : GROUP_HEADINGS[heading.kind](t)}
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { ipcMain } from 'electron'
+import { CHROMIUM_TABS_RESOURCES_CHANNEL } from '../../../shared/plugins/installation/chromium-tabs-resources'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import type { Store } from '../../persistence/loading-store/store'
@@ -23,6 +24,7 @@ const PLUGIN_FRAME_ENTRY_IPC_CHANNELS = [
 ] as const
 let stopActiveKillListWatch: (() => void) | null = null
 const PLUGIN_MANAGEMENT_IPC_CHANNELS = [
+  CHROMIUM_TABS_RESOURCES_CHANNEL,
   'plugins:readNewFileTemplate',
   'plugins:panelImage',
   'plugins:resolveGitSource',

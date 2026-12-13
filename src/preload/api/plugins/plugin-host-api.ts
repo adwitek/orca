@@ -1,3 +1,4 @@
+import type { ChromiumTabsResources } from '../../../shared/plugins/installation/chromium-tabs-resources'
 import type { PluginBlockNotice } from '../../../shared/plugins/catalog/plugin-kill-list'
 import type { PluginHostImages } from '../../../shared/plugins/images/plugin-image-url'
 import type { EditorSaveHookDecision } from '../../../shared/plugins/events/plugin-editor-save-hook'
@@ -211,6 +212,7 @@ export type PluginsApi = {
   }) => Promise<{ contentType: string; bytes: Uint8Array } | null>
   /** Pins a Git install input to an exact commit without downloading it. */
   resolveGitSource: (args: { url: string; ref: string }) => Promise<PluginGitSourceResolution>
+  getChromiumTabsResources?: () => Promise<ChromiumTabsResources | null>
   install: (source: PluginHostInstallSource) => Promise<PluginHostInstallResult>
   listMarketplaces: (args?: {
     waitForRefresh?: true

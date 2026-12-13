@@ -69,6 +69,22 @@ function readJsonFile(path, label) {
 }
 
 function verifyPackagedPluginResources(resourcesDir) {
+  const optionalChromiumTabs = join(resourcesDir, 'plugins', 'optional', 'chromium-tabs')
+  for (const file of [
+    'orca-plugin.json',
+    'main.mjs',
+    'bridge.mjs',
+    'panel.html',
+    'extension/manifest.json',
+    'extension/background.js',
+    'extension/popup.html',
+    'extension/popup.js'
+  ]) {
+    const path = join(optionalChromiumTabs, file)
+    if (!existsSync(path) || !statSync(path).isFile()) {
+      throw new Error(`[verify-packaged-plugin-resources] missing Chromium Tabs file at ${path}`)
+    }
+  }
   const launchRoot = join(resourcesDir, 'plugins', 'launch')
   if (!statSync(launchRoot).isDirectory()) {
     throw new Error(`[verify-packaged-plugin-resources] missing launch directory at ${launchRoot}`)

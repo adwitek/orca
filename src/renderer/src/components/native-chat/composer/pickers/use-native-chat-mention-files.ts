@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import type { PluginMention } from './use-plugin-mentions'
 import { useAppStore } from '@/store/index'
 import { useRuntimeFileListForWorktree } from '@/components/file-actions/quick-open/quick-open-file-list'
 import { rankQuickOpenFilesWithHistory } from '@/components/file-actions/quick-open/quick-open-history-ranking'
@@ -13,6 +14,7 @@ const NO_FILES: readonly string[] = []
 export type NativeChatMentionFiles = {
   /** Workspace-relative paths, best match first; a folder's ends in `/`. */
   files: readonly string[]
+  pluginMentions?: readonly PluginMention[]
   loading: boolean
   failed: boolean
 }

@@ -1,4 +1,11 @@
-import { ipcMain } from 'electron'
+import { app, ipcMain } from 'electron'
+import { stat } from 'node:fs/promises'
+import { join } from 'node:path'
+import { isTrustedBrowserRenderer } from '../browser/browser-renderer-trust'
+import {
+  CHROMIUM_TABS_RESOURCES_CHANNEL,
+  type ChromiumTabsResources
+} from '../../../shared/plugins/installation/chromium-tabs-resources'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import type { Store } from '../../persistence/loading-store/store'
@@ -66,6 +73,25 @@ export function registerPluginManagementHandlers(
   pluginService: PluginService,
   ipc: IpcHandleRegistrar = ipcMain
 ): void {
+  ipc.handle(
+    CHROMIUM_TABS_RESOURCES_CHANNEL,
+    async (event): Promise<ChromiumTabsResources | null> => {
+      if (!isTrustedBrowserRenderer(event.sender)) {
+        return null
+      }
+      const pluginDirectory = app.isPackaged
+        ? join(process.resourcesPath, 'plugins', 'optional', 'chromium-tabs')
+        : join(app.getAppPath(), 'examples', 'plugins', 'chromium-tabs')
+      const extensionDirectory = join(pluginDirectory, 'extension')
+      const manifests = await Promise.all([
+        stat(join(pluginDirectory, 'orca-plugin.json')).catch(() => null),
+        stat(join(extensionDirectory, 'manifest.json')).catch(() => null)
+      ])
+      return manifests.every((manifest) => manifest?.isFile())
+        ? { pluginDirectory, extensionDirectory }
+        : null
+    }
+  )
   ipc.handle('plugins:readNewFileTemplate', async (_event, args: unknown) => {
     const parsed = readNewFileTemplateArgsSchema.parse(args)
     await pluginService.whenReady()

@@ -52,6 +52,11 @@ export async function runCliMain(
   cwd: string,
   configureExecutable?: (commandPath: readonly string[]) => void
 ): Promise<void> {
+  if (argv.length === 2 && argv[0] === 'browser-tab' && argv[1] === 'mcp') {
+    const { runBrowserTabMcp } = await import('./browser-tab-mcp.js')
+    await runBrowserTabMcp()
+    return
+  }
   // Why: version audits use the bundled launcher; Electron intercepts direct binary version flags.
   if (argv.length === 1 && (argv[0] === '--version' || argv[0] === '-v')) {
     const version = readOrcaCliVersion()

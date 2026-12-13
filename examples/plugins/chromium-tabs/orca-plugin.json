@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "chromium-tabs",
+  "name": "Chromium Tabs",
+  "version": "0.1.0",
+  "description": "Mention open Edge and Chrome tabs in chat and give an agent access to the selected page.",
+  "engines": { "orca": ">=1.4.292" },
+  "pluginApi": 1,
+  "main": "main.mjs",
+  "contributes": {
+    "panels": [
+      { "id": "chromium-tabs", "title": "Chromium Tabs", "icon": "plug", "entry": "panel.html" }
+    ],
+    "commands": [
+      {
+        "id": "chromium-tabs.mentions",
+        "title": "Chromium Tabs: Browse open tabs",
+        "mentionSource": true
+      }
+    ],
+    "mcpServers": [{ "name": "chromium-tabs", "command": "orca", "args": ["browser-tab", "mcp"] }]
+  },
+  "capabilities": []
+}

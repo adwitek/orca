@@ -112,6 +112,7 @@ export type PluginHostListEntry = {
     keybindings: { key: string; when: 'global' | 'workspace' | 'worktree' }[]
     /** The built-in action it runs in place of; absent on older hosts. */
     replaces?: string
+    mentionSource?: true
     /** Another plugin, installed earlier, replaces the same action, so this one does not. */
     replacedBy?: string
   }[]

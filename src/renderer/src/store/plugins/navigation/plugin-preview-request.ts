@@ -18,12 +18,14 @@ export type PluginCatalogToAdd = { pluginKey: string; source: PluginMarketplaceG
  *  waits here while plugins are off, so turning them on lands on the page. */
 export const usePluginPreviewRequestStore = create<{
   request: PluginPreviewRequest | null
+  installedPluginKey: string | null
   link: PluginInstallLink | null
   catalogToAdd: PluginCatalogToAdd | null
   /** A plugin kind to browse, e.g. "themes"; the plugin manager opens its list filtered to it. */
   browseKind: PluginFilterKind | null
 }>()(() => ({
   request: null,
+  installedPluginKey: null,
   link: null,
   catalogToAdd: null,
   browseKind: null

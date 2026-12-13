@@ -8,6 +8,8 @@ import { getBrowserPaneSearchEntries } from './browser-search'
 import { getBrowserLinkRoutingDescription } from './routing/browser-link-routing-copy'
 import { getBrowserUsePaneSearchEntries } from './use/browser-use-search'
 import { BrowserHomePageSetting } from './BrowserHomePageSetting'
+import { BrowserChromiumTabsSetting } from './BrowserChromiumTabsSetting'
+import { getChromiumTabsSearchEntry } from './chromium-tabs-search'
 import { BrowserDefaultZoomSetting } from './BrowserDefaultZoomSetting'
 import { BrowserMemorySaverSetting } from './BrowserMemorySaverSetting'
 import { getBrowserMemorySaverSearchEntry } from './browser-memory-saver-search'
@@ -256,6 +258,12 @@ export function BrowserPane({
             onOpenComputerUse={onOpenComputerUse}
           />
         </SettingsGroup>
+      ) : null}
+
+      {!isWebClientLocation() &&
+      selectedBrowserSessionHostId === LOCAL_EXECUTION_HOST_ID &&
+      matchesSettingsSearch(searchQuery, [getChromiumTabsSearchEntry(t)]) ? (
+        <BrowserChromiumTabsSetting />
       ) : null}
 
       {showHomePage ||

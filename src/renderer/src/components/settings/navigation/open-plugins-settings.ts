@@ -1,4 +1,5 @@
 import { useAppStore } from '@/store/index'
+import { usePluginPreviewRequestStore } from '@/store/plugins/navigation/plugin-preview-request'
 import type { SettingsNavigationTarget } from './settings-navigation-types'
 
 function navigateToPluginsSettings(intent?: SettingsNavigationTarget['intent']): void {
@@ -8,6 +9,12 @@ function navigateToPluginsSettings(intent?: SettingsNavigationTarget['intent']):
 }
 
 export function openPluginsSettings(): void {
+  navigateToPluginsSettings()
+}
+
+export function reviewInstalledPlugin(pluginKey: string): void {
+  useAppStore.getState().setSettingsSearchQuery('')
+  usePluginPreviewRequestStore.setState({ installedPluginKey: pluginKey })
   navigateToPluginsSettings()
 }
 

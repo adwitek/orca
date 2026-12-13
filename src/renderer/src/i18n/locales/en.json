@@ -22808,7 +22808,11 @@
         "mentionChecking": "Checking the bot's chat…",
         "clearingHold": "Clearing this chat…",
         "sendingPreviousMessage": "Sending your previous message…",
-        "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish"
+        "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish",
+        "pluginMentions": "Plugin results",
+        "pluginResultsCount_one": "{{count}} plugin result",
+        "pluginResultsCount_other": "{{count}} plugin results",
+        "pluginMentionFailed": "Could not select this item. Open @ and try again."
       },
       "tool": {
         "exitCode": "exit {{value0}}",
@@ -25706,6 +25710,16 @@
         "serverDescription": "Terminal themes used by {{host}} for phones and headless terminals.",
         "serverLoadFailed": "Couldn't load terminal themes from {{host}}.",
         "retry": "Try again"
+      },
+      "chromiumTabs": {
+        "installFailed": "Could not install Chromium Tabs.",
+        "folderFailed": "Could not open the extension folder.",
+        "setup": "Load the unpacked extension in Edge or Chrome, then pair it from the Chromium Tabs panel.",
+        "openFolder": "Open extension folder",
+        "review": "Review plugin",
+        "install": "Install",
+        "title": "Browser integration",
+        "description": "Mention tabs from your connected Edge and Chrome profiles in local chats."
       }
     },
     "agentChildRow": {

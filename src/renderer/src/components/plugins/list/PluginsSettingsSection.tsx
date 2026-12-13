@@ -19,7 +19,7 @@ import { SettingsSection } from '../../settings/section-layout/SettingsSection'
 import { usePluginLogs } from '../state/use-plugin-logs'
 import { usePluginMarketplaceLifecycle } from '../state/use-plugin-marketplace-lifecycle'
 import { usePluginPageNavigation } from '../state/use-plugin-page-navigation'
-import { usePluginReviewQueue } from '../state/use-plugin-review-queue'
+import { usePluginReviewQueue, useRequestedPluginReview } from '../state/use-plugin-review-queue'
 import { usePluginSettingsWrites } from '../state/use-plugin-settings-writes'
 import { isPluginEnabled } from '../presentation/plugin-status-presentation'
 import { applyPluginThemesNow } from '../state/plugin-theme-apply'
@@ -60,6 +60,7 @@ export function PluginsSettingsSection({
   const listRequestRef = useRef(0)
   const review = usePluginReviewQueue()
   const page = usePluginPageNavigation(review.navigate)
+  useRequestedPluginReview(mounted, plugins, review.show)
   const clearReviews = review.clear
   const installedKeysRef = useRef<ReadonlySet<string>>(new Set())
   const openPage = page.open

@@ -250,6 +250,11 @@ const commonExtraResources = [
   orcadTemplateNodeModulesExtraResource,
   ...bundledRipgrepExtraResources,
   bundledPluginResources,
+  {
+    from: 'examples/plugins/chromium-tabs',
+    to: 'plugins/optional/chromium-tabs',
+    filter: ['orca-plugin.json', 'main.mjs', 'bridge.mjs', 'panel.html', 'extension/**']
+  },
   pluginAuthorTypingsResources,
   skillFreshnessResources,
   ...agentBrowserSkillResources,
@@ -377,7 +382,7 @@ module.exports = {
     '!skill-guides{,/**/*}',
     '!skill-stubs{,/**/*}',
     '!tests{,/**/*}',
-    // Examples have no runtime consumer and include adversarial hostile-panel; ship only resources/plugins/launch.
+    // Examples stay out of app.asar. Copy Chromium Tabs explicitly as an optional resource.
     '!examples{,/**/*}',
     // Exclude gitignored local screenshot evidence defensively so packaging cannot pick up stray captures.
     '!pr-evidence{,/**/*}',

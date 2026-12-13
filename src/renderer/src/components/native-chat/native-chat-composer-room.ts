@@ -8,6 +8,10 @@ import {
 } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
+  usePluginMentions,
+  usePluginMentionSelection
+} from './composer/pickers/use-plugin-mentions'
+import {
   nativeChatRoomNameMatches,
   rankNativeChatRoomMembers
 } from '../../../../shared/native-chat/input/native-chat-room-mentions'
@@ -66,12 +70,14 @@ export function useNativeChatComposerMentions(
   },
   {
     caret: caretAt,
+    allowPluginMentions,
     notices = NO_NOTICES,
     ...files
   }: {
     terminalTabId: string
     structuredWorktreeId: string | undefined
     caret?: number
+    allowPluginMentions?: boolean
     /** The composer's own notices; a picked chat that can't go adds its own. */
     notices?: readonly NativeChatComposerNotice[]
   }
@@ -120,7 +126,7 @@ export function useNativeChatComposerMentions(
     () => ranked?.matches.filter((match) => !match.unavailable).map((match) => match.value) ?? [],
     [ranked]
   )
-  const mentionFiles = useMemo<NativeChatMentionFiles>(() => {
+  const baseMentionFiles = useMemo<NativeChatMentionFiles>(() => {
     if (!room) {
       return workspaceFiles
     }
@@ -131,9 +137,31 @@ export function useNativeChatComposerMentions(
     }
     return query === null ? NO_MATCHES : { files: pickable, loading: false, failed: false }
   }, [room, query, fileQuery, pickable, workspaceFiles])
+  const pluginMentions = usePluginMentions(allowPluginMentions && !ownRoom ? typedQuery : null)
+  const mentionFiles = useMemo<NativeChatMentionFiles>(
+    () =>
+      pluginMentions.length > 0
+        ? {
+            ...baseMentionFiles,
+            files: [...baseMentionFiles.files, ...pluginMentions.map(({ key }) => key)],
+            pluginMentions
+          }
+        : baseMentionFiles,
+    [baseMentionFiles, pluginMentions]
+  )
+  const choosePluginMention = usePluginMentionSelection({
+    rows: pluginMentions,
+    draft,
+    caret,
+    composerId: files.terminalTabId,
+    completeMention
+  })
   const botIdOf = useCallback((value: string) => memberOf(room, value)?.id ?? null, [room])
   const chooseMention = useCallback(
     (value: string) => {
+      if (choosePluginMention(value)) {
+        return
+      }
       const id = botIdOf(value)
       // The chat's own bot alone is this chat's bot: its row opens its other chats instead.
       if (id !== null && drillPicker && id === drillPicker.selfId) {
@@ -154,7 +182,7 @@ export function useNativeChatComposerMentions(
         completeMention(value, picked)
       }
     },
-    [botIdOf, drillPicker, drill, completeMention, room, ownRoom, botChatRoom]
+    [botIdOf, drillPicker, drill, completeMention, room, ownRoom, botChatRoom, choosePluginMention]
   )
 
   const chosen = useBotChatPillChecks(draft, chatPicker)

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Orca Chromium Tabs</title>
+    <style>
+      body {
+        font: menu;
+        width: 18rem;
+        padding: 0.75rem;
+        color-scheme: light dark;
+      }
+      form,
+      label {
+        display: grid;
+        gap: 0.5rem;
+      }
+      p {
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <label
+        >Orca pairing code
+        <input id="code" required autocomplete="off" spellcheck="false" />
+      </label>
+      <label
+        >Browser or profile name
+        <input id="label" required maxlength="60" autocomplete="off" />
+      </label>
+      <button type="submit">Connect to Orca</button>
+      <button type="button" id="disconnect" hidden>Disconnect</button>
+    </form>
+    <p id="status" role="status">Open the Chromium Tabs panel in Orca to get a pairing code.</p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

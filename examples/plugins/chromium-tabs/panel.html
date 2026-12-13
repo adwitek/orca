@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chromium Tabs</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12px;
+        font:
+          13px system-ui,
+          sans-serif;
+        color: var(--orca-foreground);
+        background: var(--orca-background);
+      }
+      button,
+      input {
+        box-sizing: border-box;
+        padding: 6px 10px;
+        border: 1px solid var(--orca-border);
+        border-radius: var(--orca-radius, 6px);
+        background: var(--orca-secondary);
+        color: var(--orca-foreground);
+        font: inherit;
+      }
+      input {
+        width: 100%;
+        margin-top: 8px;
+      }
+      p {
+        color: var(--orca-muted-foreground);
+      }
+    </style>
+  </head>
+  <body>
+    <p>Paste this code into the Orca Chromium Tabs extension in Edge or Chrome.</p>
+    <button id="pair" type="button">Show pairing code</button>
+    <input id="code" aria-label="Pairing code" readonly hidden />
+    <p id="status" role="status"></p>
+    <script>
+      const pair = document.querySelector('#pair')
+      const code = document.querySelector('#code')
+      const status = document.querySelector('#status')
+
+      pair.addEventListener('click', async () => {
+        pair.disabled = true
+        status.textContent = ''
+        try {
+          code.value = await window.orca.plugin.request('pairing.code')
+          code.hidden = false
+          code.focus()
+          code.select()
+          status.textContent = 'Copy the selected code into your browser extension.'
+        } catch {
+          status.textContent = 'Could not start pairing. Try again.'
+        } finally {
+          pair.disabled = false
+        }
+      })
+      code.addEventListener('click', () => code.select())
+    </script>
+  </body>
+</html>

@@ -1,4 +1,8 @@
 import { ipcRenderer } from 'electron'
+import {
+  CHROMIUM_TABS_RESOURCES_CHANNEL,
+  type ChromiumTabsResources
+} from '../../../shared/plugins/installation/chromium-tabs-resources'
 import { subscribePluginPanelPush } from './plugin-panel-push-bridge'
 import type {
   PluginFrameEntry,
@@ -67,6 +71,8 @@ export const pluginsApi = {
   setSetting: (args) => ipcRenderer.invoke('plugins:setSetting', args),
   panelImage: (args) => ipcRenderer.invoke('plugins:panelImage', args),
   resolveGitSource: (args) => ipcRenderer.invoke('plugins:resolveGitSource', args),
+  getChromiumTabsResources: (): Promise<ChromiumTabsResources | null> =>
+    ipcRenderer.invoke(CHROMIUM_TABS_RESOURCES_CHANNEL),
   install: (source: PluginHostInstallSource): Promise<PluginHostInstallResult> =>
     ipcRenderer.invoke('plugins:install', source),
   listMarketplaces: (args) => ipcRenderer.invoke('plugins:listMarketplaces', args),

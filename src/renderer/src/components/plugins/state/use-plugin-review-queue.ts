@@ -1,6 +1,21 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { usePluginPreviewRequestStore } from '@/store/plugins/navigation/plugin-preview-request'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { pluginNeedsReview } from '../presentation/plugin-status-presentation'
+
+export function useRequestedPluginReview(
+  mounted: boolean,
+  plugins: readonly PluginHostListEntry[],
+  show: (pluginKey: string) => void
+): void {
+  const requested = usePluginPreviewRequestStore((state) => state.installedPluginKey)
+  useEffect(() => {
+    if (mounted && requested && plugins.some(({ pluginKey }) => pluginKey === requested)) {
+      usePluginPreviewRequestStore.setState({ installedPluginKey: null })
+      show(requested)
+    }
+  }, [mounted, plugins, requested, show])
+}
 
 /**
  * Which plugin's review is open, plus the ones waiting behind it (an Update all that left several

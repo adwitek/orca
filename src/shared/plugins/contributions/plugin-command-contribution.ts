@@ -16,6 +16,7 @@ import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 export const PLUGIN_COMMAND_LIMIT = 256
 /** First release that reads `commands[].replaces`. */
 export const PLUGIN_COMMAND_REPLACES_SINCE = '1.4.248'
+export const PLUGIN_COMMAND_MENTION_SOURCE_SINCE = '1.4.292'
 
 // Why `workspace`: folder workspaces exist too; format 1's `worktree` is rewritten on parse.
 // Why `when`: it is meant to grow into an expression (`workspaceKind == folder`, `remote`) in
@@ -61,6 +62,15 @@ export const pluginCommandContributionSchema = z
       enum: [...PLUGIN_COMMAND_ALIAS_ACTION_IDS],
       [PLUGIN_ENUM_SINCE_KEY]: PLUGIN_COMMAND_ACTION_SINCE
     }),
+    mentionSource: z
+      .literal(true)
+      .optional()
+      .meta(
+        pluginFieldDoc(
+          'Offers this worker command as a source in local chat @ suggestions. Receives a list request or a select request for an item id.',
+          PLUGIN_COMMAND_MENTION_SOURCE_SINCE
+        )
+      ),
     replaces: pluginCommandIdSchema.optional().meta({
       ...pluginFieldDoc(
         'Built-in Orca action this worker command runs in place of, from its shortcut, the palette or a menu. To also run Orca’s own, the command calls `commands.run` with the action (`workspace:write`); that never reaches a replacement. If the worker fails or takes over 2 s, Orca runs its own. The person sees it before approving and can turn it off in Settings; when two plugins replace one action, the one installed first does.',

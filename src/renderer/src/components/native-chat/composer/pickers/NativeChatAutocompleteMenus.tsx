@@ -11,6 +11,7 @@ import {
   nativeChatMentionTitle
 } from '../../NativeChatMentionOption'
 import { PickerGroupHeading } from '../../NativeChatPickerGroupHeading'
+import { NativeChatPluginMentionRows } from './NativeChatPluginMentionRows'
 import { NativeChatRoomContext } from '../../native-chat-room-context'
 import type { ComposerAutocomplete } from '../../../../../../shared/native-chat/input/composer/native-chat-composer-autocomplete'
 import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
@@ -305,7 +306,8 @@ export const NativeChatMentionMenu = memo(function NativeChatMentionMenu({
     room?.agents
   )
   const recent = Math.min(room?.recentCount ?? 0, bots)
-  const fileCount = files.length - listed
+  const fileEnd = files.length - (mention.pluginMentions?.length ?? 0)
+  const fileCount = fileEnd - listed
   const grouped = room?.withFiles === true && bots + room.unavailable.length > 0
   const botsHeaded = grouped || agentCount > 0 || recent > 0
   // Paused bots are listed in the Bots group too, so they keep its heading when no other bot matches.
@@ -378,10 +380,21 @@ export const NativeChatMentionMenu = memo(function NativeChatMentionMenu({
       <div className="flex flex-col gap-0.5">
         {files.slice(bots, listed).map((path, index) => option(path, index + bots))}
       </div>
-      {headed && files.length > listed ? <PickerGroupHeading kind="files" /> : null}
+      {headed && fileEnd > listed ? <PickerGroupHeading kind="files" /> : null}
       <div className="flex flex-col gap-0.5">
-        {files.slice(listed).map((path, index) => option(path, index + listed))}
+        {files.slice(listed, fileEnd).map((path, index) => option(path, index + listed))}
       </div>
+      {mention.pluginMentions?.length ? (
+        <NativeChatPluginMentionRows
+          rows={mention.pluginMentions}
+          start={fileEnd}
+          selectedIndex={selectedIndex}
+          listboxId={listboxId}
+          activeItemRef={activeItemRef}
+          onChoose={onChoose}
+          onHover={onHover}
+        />
+      ) : null}
       {statusText ? (
         <PickerStatus>
           {mention.loading ? <LoadingSpinner className="size-3.5" /> : null}
