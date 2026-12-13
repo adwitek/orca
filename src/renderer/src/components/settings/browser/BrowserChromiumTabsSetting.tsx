@@ -30,11 +30,11 @@ export function BrowserChromiumTabsSetting(): React.JSX.Element | null {
       return
     }
     let active = true
-    let listRequest = 0
+    let listRequest: Promise<PluginHostListEntry[]> | null = null
     const refresh = () => {
-      const current = ++listRequest
-      void api
-        .list()
+      const current = api.list()
+      listRequest = current
+      void current
         .then((plugins) => {
           if (active && current === listRequest) {
             setPlugin(
@@ -65,28 +65,32 @@ export function BrowserChromiumTabsSetting(): React.JSX.Element | null {
   }
 
   const enabled = plugin?.status === 'idle' || plugin?.status === 'running'
-  const install = async () => {
+  const install = () => {
     const source = { kind: 'local-path', path: resources.pluginDirectory } as const
     setBusy(true)
-    try {
-      if (!(await confirmTrust(sourceInstallTrustPrompt(source)))) {
-        return
-      }
-      const result = await window.api.plugins.install(source)
-      if (!result.ok) {
-        toast.error(result.error)
-        return
-      }
-      reviewInstalledPlugin(result.pluginKey)
-    } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : t('components.settings.chromiumTabs.installFailed', 'Could not install Chromium Tabs.')
-      )
-    } finally {
-      setBusy(false)
-    }
+    void confirmTrust(sourceInstallTrustPrompt(source))
+      .then(async (confirmed) => {
+        if (!confirmed) {
+          return
+        }
+        const result = await window.api.plugins.install(source)
+        if (!result.ok) {
+          toast.error(result.error)
+          return
+        }
+        reviewInstalledPlugin(result.pluginKey)
+      })
+      .catch((error: unknown) => {
+        toast.error(
+          error instanceof Error
+            ? error.message
+            : t(
+                'components.settings.chromiumTabs.installFailed',
+                'Could not install Chromium Tabs.'
+              )
+        )
+      })
+      .finally(() => setBusy(false))
   }
   const openExtensionFolder = async () => {
     const result = await window.api.shell
@@ -106,7 +110,7 @@ export function BrowserChromiumTabsSetting(): React.JSX.Element | null {
         className="flex flex-wrap items-center justify-between gap-3 py-3"
       >
         <div className="min-w-0 flex-1 space-y-0.5">
-          <Label>Chromium Tabs</Label>
+          <Label>{t('components.settings.chromiumTabs.name', 'Chromium Tabs')}</Label>
           <p className="text-settings-detail text-muted-foreground">
             {enabled
               ? t(
@@ -129,7 +133,7 @@ export function BrowserChromiumTabsSetting(): React.JSX.Element | null {
             {t('components.settings.chromiumTabs.review', 'Review plugin')}
           </Button>
         ) : (
-          <Button size="sm" disabled={busy} onClick={() => void install()}>
+          <Button size="sm" disabled={busy} onClick={install}>
             {t('components.settings.chromiumTabs.install', 'Install')}
           </Button>
         )}

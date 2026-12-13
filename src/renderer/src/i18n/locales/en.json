@@ -25712,6 +25712,8 @@
         "retry": "Try again"
       },
       "chromiumTabs": {
+        "name": "Chromium Tabs",
+        "keywords": "Chromium Tabs, Edge, Chrome, extension, pair, plugin",
         "installFailed": "Could not install Chromium Tabs.",
         "folderFailed": "Could not open the extension folder.",
         "setup": "Load the unpacked extension in Edge or Chrome, then pair it from the Chromium Tabs panel.",

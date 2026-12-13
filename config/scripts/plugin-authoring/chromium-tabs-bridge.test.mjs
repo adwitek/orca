@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
-import { test } from 'node:test'
-import { createChromiumBridge } from './bridge.mjs'
+import { test } from 'vitest'
+import { createChromiumBridge } from '../../../examples/plugins/chromium-tabs/bridge.mjs'
 
 test('a selected browser reference keeps its original profile and document', async () => {
   const bridge = createChromiumBridge()

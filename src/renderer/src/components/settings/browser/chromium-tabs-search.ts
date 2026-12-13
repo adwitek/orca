@@ -8,7 +8,12 @@ export function getChromiumTabsSearchEntry(t: Translate = translate) {
       'components.settings.chromiumTabs.description',
       'Mention tabs from your connected Edge and Chrome profiles in local chats.'
     ),
-    keywords: ['Chromium Tabs', 'Edge', 'Chrome', 'extension', 'pair', 'plugin'],
+    keywords: t(
+      'components.settings.chromiumTabs.keywords',
+      'Chromium Tabs, Edge, Chrome, extension, pair, plugin'
+    )
+      .split(',')
+      .map((keyword) => keyword.trim()),
     targetSectionId: 'browser-chromium-tabs'
   }
 }
